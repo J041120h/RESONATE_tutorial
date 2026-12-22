@@ -60,6 +60,56 @@ only PyTorch. The checkpoint is a third-party release: scGPT-spatial V1 on figsh
 ([doi:10.6084/m9.figshare.28356068](https://doi.org/10.6084/m9.figshare.28356068), CC BY 4.0). The demo file
 `scgpt_spatial_embeddings_subset.npz` holds exactly the rows this function returns for its 2,244 genes.
 
+## `extract_geneformer`
+
+<!-- norun -->
+```python
+resonate.extract_geneformer(checkpoint_dir, token_dictionary, gene_ids, out_path=None) -> GeneEmbeddings
+```
+
+Reads the input gene embeddings of a Geneformer checkpoint of any size. Needs only PyTorch and NumPy.
+
+| argument | meaning |
+| --- | --- |
+| `checkpoint_dir` | folder with `model.safetensors`, for example `Geneformer-V2-104M` |
+| `token_dictionary` | the dictionary the checkpoint was trained with: `token_dictionary_gc104M.pkl` for the V2 models, `token_dictionary_gc30M.pkl` for V1 |
+| `gene_ids` | gene symbol to Ensembl ID: a dictionary or `pandas.Series` (such as `reference.var["ensembl"]`), or the path of Geneformer's `gene_name_id_dict` file |
+| `out_path` | also save the table (`.npz`) |
+
+Genes that Geneformer does not know are left out of the table. The checkpoints and dictionaries are in the
+[Geneformer repository](https://huggingface.co/ctheodoris/Geneformer).
+
+## `reference_pca_embeddings`
+
+<!-- norun -->
+```python
+resonate.reference_pca_embeddings(reference, n_components=128, *, layer=None, like=None, seed=0,
+                                  out_path=None) -> GeneEmbeddings
+```
+
+Gene embeddings from the reference itself, without a foundation model: the principal-component loadings of its genes
+times the singular values, after normalisation to 10,000 counts per cell and `log1p`. Works for any species. Only the
+cells that reference pre-training trains on are used.
+
+| argument | meaning |
+| --- | --- |
+| `reference` | the reference `AnnData` given to `prepare`; raw counts in `X`, or in `layers[layer]` |
+| `n_components` | embedding dimension |
+| `like` | rescale the table to the root-mean-square entry of this table (default: that of scGPT-spatial) |
+| `out_path` | also save the table (`.npz`) |
+
+Genes without a count in those cells are left out of the table.
+
+## `random_embeddings`
+
+<!-- norun -->
+```python
+resonate.random_embeddings(genes, dim=None, *, like=None, seed=0, out_path=None) -> GeneEmbeddings
+```
+
+Random vectors at the scale of `like` (default: scGPT-spatial). Use it as a baseline to see how much an embedding
+contributes; `dim` defaults to the dimension of `like`, or 512.
+
 ## `download_embeddings`
 
 <!-- norun -->

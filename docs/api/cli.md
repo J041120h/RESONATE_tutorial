@@ -11,6 +11,7 @@
 | `resonate fit` | train on a prepared folder, save the model to `--out` | `fit(Prepared.load(...)).save(out)` |
 | `resonate predict` | write predictions to an `.h5ad` | `Resonate.load(...).predict(genes, ...)` |
 | `resonate run` | prepare + fit + predict the targets | the three calls above |
+| `resonate embeddings` | build a gene-embedding table | `extract_scgpt_spatial`, `extract_geneformer`, `reference_pca_embeddings`, `random_embeddings` |
 | `resonate download-embeddings` | download a registered embedding table (not available yet) | `download_embeddings()` |
 | `resonate version` | print the version | `resonate.__version__` |
 
@@ -88,8 +89,29 @@ memory at once; [Performance settings](../tutorials/performance.md#overlap-of-pr
 
 !!! note
     Versions before 0.2.0 ignore `--heldout-seed` in `resonate run` and always draw the held-out genes with seed 0
-    (see the [CHANGELOG](https://github.com/J041120h/RESONATE/blob/main/CHANGELOG.md)). Reinstall from GitHub to get
+    (see the [CHANGELOG](https://github.com/chitra-lab/RESONATE/blob/main/CHANGELOG.md)). Reinstall from GitHub to get
     the fix.
+
+## `resonate embeddings`
+
+```text
+usage: resonate embeddings scgpt-spatial [-h] --checkpoint CHECKPOINT [--reference REFERENCE] --out OUT
+usage: resonate embeddings geneformer [-h] --checkpoint CHECKPOINT --tokens TOKENS
+                                      (--gene-ids GENE_IDS | --reference REFERENCE) [--ensembl-key ENSEMBL_KEY]
+                                      --out OUT
+usage: resonate embeddings reference-pca [-h] --reference REFERENCE [--components COMPONENTS] --out OUT
+usage: resonate embeddings random [-h] --reference REFERENCE [--dim DIM] [--seed SEED] --out OUT
+```
+
+| option | meaning |
+| --- | --- |
+| `--checkpoint` | the model's checkpoint folder |
+| `--tokens` | Geneformer's token dictionary (`.pkl`) for that checkpoint |
+| `--reference` | reference `.h5ad`; for `geneformer`, Ensembl IDs are read from `var[--ensembl-key]` (default `ensembl`) |
+| `--gene-ids` | Geneformer's gene-name-to-Ensembl dictionary (`.pkl`), instead of `--reference` |
+| `--out` | output table (`.npz`), the file `--embeddings` takes in the other commands |
+
+Each command calls the function described in [`load_gene_embeddings`](embeddings.md#extract_geneformer).
 
 ## `resonate download-embeddings`
 

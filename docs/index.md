@@ -17,10 +17,11 @@ the spatial cells; afterwards it predicts any gene that the reference measures a
 
 ![Overview of RESONATE](resource/figure1.png)
 
-<div class="figure-caption"><strong>Overview.</strong> (A) A spatial panel measures a subset of genes. (B) Inputs: the
-spatial sample, a matched single-cell reference and one embedding vector per gene. (C) The three terms of the
-prediction. (D) Training on the reference, then on the spatial cells. (E) The completed matrix, here predicted
-<em>NPPA</em>, a gene outside a fetal-heart MERFISH panel. Matrices, clusters and icons are schematic.</div>
+<div class="figure-caption"><strong>Overview.</strong> (A) Inputs: a spatial sample that measures a panel of
+genes, a single-cell reference of the same tissue and one embedding per gene from a foundation model. (B) RESONATE
+predicts each unmeasured gene of a cell as the sum of three terms: mean expression in similar reference cells (M),
+gene–gene correlation within reference cell types (R) and attention over the cell's spatial neighbors (A). (C) Measured
+and predicted genes together support downstream analyses.</div>
 
 ## What you need
 
@@ -55,15 +56,17 @@ resonate.pl.spatial_genes(pred, ["NPPA", "MYL2", "COL6A2", "EMCN"])
   [Choosing a reference and gene embeddings](tutorials/choosing.md): for your own data.
 - [Performance settings](tutorials/performance.md): threads, GPU use and memory for large datasets.
 
-!!! note "Version 0.3.1"
-    Versions 0.3.0 and 0.3.1 run faster with the same method: `impute` and `resonate run` prepare the spatial side of
-    the inputs while the model trains on the reference, on a GPU Harmony runs there too, threads and devices can be
-    set, and panels of thousands of genes can train on one GPU by computing each batch in shares
+!!! note "Version 0.4.0"
+    New ways to build the gene-embedding table: from a Geneformer checkpoint, or from the reference itself without a
+    foundation model ([Choosing a reference and gene embeddings](tutorials/choosing.md#the-gene-embeddings)). The model
+    and its results are unchanged. Versions 0.3.0 and 0.3.1 made runs faster
     ([Performance settings](tutorials/performance.md)). All changes are listed in the
-    [CHANGELOG](https://github.com/J041120h/RESONATE/blob/main/CHANGELOG.md).
+    [CHANGELOG](https://github.com/chitra-lab/RESONATE/blob/main/CHANGELOG.md).
 
     The package contains the RNA model of the paper (spatial genes from a single-cell RNA reference). The paper's
-    cross-omics mode (spatial protein from RNA with a paired RNA-protein reference) is not part of it.
+    cross-omics mode (spatial protein from RNA with a paired RNA-protein reference) is not part of it; the code used for
+    the paper is in the repository's
+    [`publication/`](https://github.com/chitra-lab/RESONATE/tree/main/publication) folder.
 
 ## Citation
 

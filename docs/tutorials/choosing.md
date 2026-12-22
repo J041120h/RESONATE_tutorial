@@ -33,7 +33,9 @@ Each gene needs one fixed vector. The default, and what the paper uses, is the t
 | option | how | notes |
 |---|---|---|
 | scGPT-spatial (default) | build the table from the authors' checkpoint with `resonate.extract_scgpt_spatial("scGPT_spatial_v1/", "scgpt_spatial_human.npz")` | needs only PyTorch. The weights are on figshare ([doi:10.6084/m9.figshare.28356068](https://doi.org/10.6084/m9.figshare.28356068), CC BY 4.0). Check whether your dataset is among the model's pretraining sources |
-| your own table | `resonate.load_gene_embeddings(path_or_dataframe)` | rows = gene symbols, any dimension; for example Geneformer token embeddings, or a PCA of gene profiles in the reference |
+| Geneformer | `resonate.extract_geneformer("Geneformer-V2-104M/", "token_dictionary_gc104M.pkl", reference.var["ensembl"])` | any checkpoint size; needs Ensembl IDs ([details](../api/embeddings.md#extract_geneformer)) |
+| from the reference | `resonate.reference_pca_embeddings(reference)` | no foundation model; any species ([details](../api/embeddings.md#reference_pca_embeddings)) |
+| your own table | `resonate.load_gene_embeddings(path_or_dataframe)` | rows = gene symbols, any dimension |
 | no vector for some panel genes | automatic | they share one learnable vector; **a target gene without an embedding cannot be predicted** |
 
 Download the checkpoint folder `scGPT_spatial_v1/` (`best_model.pt` and `vocab.json`) from the figshare record, then:
@@ -69,14 +71,26 @@ my_embeddings 2244 genes x 512
 
 !!! note "A downloadable full table"
     `resonate download-embeddings` / `resonate.download_embeddings()` will fetch a ready-made scGPT-spatial table once
-    it is deposited. In version 0.3.1 the download address is not set yet, and the function says so; build the table
+    it is deposited. In version 0.4.0 the download address is not set yet, and the function says so; build the table
     with `extract_scgpt_spatial` instead.
+
+Without a checkpoint, build the table from the reference. The same tables can be built on the command line
+([`resonate embeddings`](../api/cli.md#resonate-embeddings)):
+
+```python
+emb = resonate.reference_pca_embeddings(reference, out_path="reference_pca.npz")
+print(emb.name, len(emb), "genes x", emb.dim)
+```
+
+```text title="Output"
+reference_pca128 2244 genes x 128
+```
 
 The paper compares several embedding tables (Geneformer models of three sizes, a random table and a principal-component
 table of the reference) at several reference sizes; read that comparison before substituting another table.
 
 **Other species.** The scGPT-spatial table uses human gene symbols. For mouse data, provide a table with mouse
-symbols; with the human table only genes whose symbols are identical would be covered. The paper's analyses are on
-human tissue.
+symbols, for example `resonate.reference_pca_embeddings(reference)`; with the human table only genes whose symbols are
+identical would be covered. The paper's analyses are on human tissue.
 
 **Symbols must match exactly**, case included, across the spatial data, the reference and the embedding table.

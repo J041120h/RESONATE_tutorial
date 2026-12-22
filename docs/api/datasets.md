@@ -12,7 +12,7 @@ resonate.datasets.fetal_heart_demo(path="data", *, base_url=DEMO_URL, verbose=Tr
 ```
 
 Downloads the demo files of the code repository's
-[`sample_data/`](https://github.com/J041120h/RESONATE/tree/main/sample_data) folder (about 12 MB) into `path`, checks
+[`sample_data/`](https://github.com/chitra-lab/RESONATE/tree/main/sample_data) folder (about 12 MB) into `path`, checks
 each against `SHA256SUMS` (files already there are kept when they match; a mismatch after downloading raises
 `RuntimeError`) and loads them. Returns a named tuple `Demo(spatial, reference, embeddings, held_out)`:
 

@@ -5,7 +5,8 @@ benchmark of the [walkthrough](walkthrough.ipynb) from a shell on the demo data,
 panel. The full option list is in the [CLI reference](../api/cli.md).
 
 Every command below was run in this order in an empty folder, in the same environment as the walkthrough (4 CPU
-cores); the outputs are copied from that run.
+cores); the outputs are copied from that run
+(version 0.3.1; 0.4.0 leaves these steps unchanged).
 
 !!! note "Before you start"
     Install RESONATE ([Installation](../installation.md)). The commands use `bash` syntax and run from one folder.
@@ -15,7 +16,7 @@ cores); the outputs are copied from that run.
 ```bash
 mkdir -p data
 cd data
-BASE=https://raw.githubusercontent.com/J041120h/RESONATE/main/sample_data
+BASE=https://raw.githubusercontent.com/chitra-lab/RESONATE/main/sample_data
 for f in fetal_heart_spatial.h5ad fetal_heart_reference.h5ad scgpt_spatial_embeddings_subset.npz \
          held_out_genes.txt sample_info.json SHA256SUMS; do
     curl -fsSLO "$BASE/$f"
@@ -48,7 +49,7 @@ resonate version
 ```
 
 ```text title="Output"
-0.3.1
+0.4.0
 ```
 
 ## 3. Prepare

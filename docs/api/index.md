@@ -9,6 +9,7 @@ resonate.pl.cell_types, resonate.pl.gene_scores, resonate.pl.spatial_compare, re
 resonate.pl.celltype_heatmap
 resonate.prepare, resonate.fit, resonate.predict, resonate.Resonate, resonate.Prepared, resonate.Config
 resonate.load_gene_embeddings, resonate.GeneEmbeddings, resonate.extract_scgpt_spatial, resonate.download_embeddings
+resonate.extract_geneformer, resonate.reference_pca_embeddings, resonate.random_embeddings
 resonate.score_heldout, resonate.__version__
 ```
 
@@ -41,10 +42,11 @@ resonate.score_heldout, resonate.__version__
 | `Config` | every tunable setting, defaults = the paper; `Config.preset("benchmark")` | [Config](config.md), [Performance settings](../tutorials/performance.md) |
 | `GeneEmbeddings`, `load_gene_embeddings` | a gene-symbol-to-vector table and its loader | [load_gene_embeddings](embeddings.md) |
 | `extract_scgpt_spatial`, `download_embeddings` | build or fetch the default scGPT-spatial table | [load_gene_embeddings](embeddings.md#extract_scgpt_spatial) |
+| `extract_geneformer`, `reference_pca_embeddings`, `random_embeddings` | build another table | [load_gene_embeddings](embeddings.md#extract_geneformer) |
 
 ## Command line
 
-`resonate prepare | fit | predict | run | download-embeddings | version`: see [Command line](cli.md).
+`resonate prepare | fit | predict | run | embeddings | download-embeddings | version`: see [Command line](cli.md).
 
 The source of each function is in the code repository,
-[`src/resonate/`](https://github.com/J041120h/RESONATE/tree/main/src/resonate).
+[`src/resonate/`](https://github.com/chitra-lab/RESONATE/tree/main/src/resonate).

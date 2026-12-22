@@ -2,8 +2,8 @@ site_name: RESONATE
 site_description: Predict genes that a spatial transcriptomics panel did not measure, using a matched single-cell reference, foundation-model gene embeddings and spatial context.
 site_author: Harry Jiang
 site_url: https://j041120h.github.io/RESONATE_tutorial/
-repo_url: https://github.com/J041120h/RESONATE
-repo_name: J041120h/RESONATE
+repo_url: https://github.com/chitra-lab/RESONATE
+repo_name: chitra-lab/RESONATE
 edit_uri: ""
 use_directory_urls: true
 strict: true

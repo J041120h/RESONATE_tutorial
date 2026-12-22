@@ -3,7 +3,7 @@
 MkDocs source of the RESONATE tutorial and documentation website,
 published at **https://j041120h.github.io/RESONATE_tutorial/**.
 
-The software lives in its own repository: https://github.com/J041120h/RESONATE.
+The software lives in its own repository: https://github.com/chitra-lab/RESONATE.
 
 ## Layout
 
